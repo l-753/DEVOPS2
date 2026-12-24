@@ -3,8 +3,7 @@ name: Build and Push Docker Image
 on:
   push:
     branches:
-      - main       
-      # שם הענף שעליו רוצים להפעיל את התהליך (למשל main או master)
+      - main       # שם הענף שעליו רוצים להפעיל את התהליך (למשל main או master)
 
 jobs:
   build-and-push:
@@ -33,11 +32,18 @@ jobs:
             type=sha,format=short
 
       # שלב רביעי: בנייה ודחיפה של ה-Image
-      - name: Build and push Docker image
+      - name: Build and push API Docker image
         uses: docker/build-push-action@v5
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./app/api
+          file: ./app/api/Dockerfile
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-api:latest
+
+      - name: Build and push WEB Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./app/web
+          file: ./app/web/Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-web:latest
