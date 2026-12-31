@@ -26,7 +26,7 @@ jobs:
           context: ./app/api
           file: ./app/api/Dockerfile
           push: true
-          tags: sarin909/my-node-api:latest
+          tags: l753/my-node-api:latest
 
       - name: Build and push WEB Docker image
         uses: docker/build-push-action@v5
@@ -34,7 +34,7 @@ jobs:
           context: ./app/web
           file: ./app/web/Dockerfile
           push: true
-          tags: sarin909/my-node-web:latest
+          tags: l753/my-node-web:latest
 
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.2.0
